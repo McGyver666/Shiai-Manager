@@ -12,6 +12,7 @@ updates:
           - "@angular/*"
           - "@angular-devkit/*"
           - "typescript"
+          - "zone.js"
         update-types:
           - minor
           - patch
@@ -46,6 +47,10 @@ updates:
     ignore:
       # Microsoft.AspNetCore.OpenApi 10.x requires Microsoft.OpenApi < 3.0.
       - dependency-name: "Microsoft.OpenApi"
+        update-types:
+          - version-update:semver-major
+      # dotnet-ef must match the EF Core runtime major; majors move with the .NET upgrade (#150).
+      - dependency-name: "dotnet-ef"
         update-types:
           - version-update:semver-major
 
